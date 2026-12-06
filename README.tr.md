@@ -19,24 +19,29 @@ Araştırmacıların, tez danışmanlarının, öğretim üyelerinin ve lisansü
 
 ## Kurulum
 
-Her `skills/<name>/` klasörü SKILL.md biçimindedir: `name` ve `description` içeren YAML ön yüz, ardından talimatlar. `SKILL.md` içindeki yollar o beceri klasörüne göredir. Bazı klasörlerde `resources/`, `references/` veya `scripts/` vardır.
+Her `skills/<name>/` klasörü SKILL.md biçimindedir: `name` ve `description` içeren YAML ön yüz, ardından talimatlar. Göreli yolları, yolun geçtiği dosyanın bulunduğu dizine göre çözümleyin. Bazı becerilerin kendi `resources/`, `references/` veya `scripts/` klasörleri vardır.
+
+**`common/` kullanan beceriler:** Depoyu bütün olarak tutun ve agent’ı depo içindeki `SKILL.md` dosyasına yönlendirin. Örneğin, `skills/citation-check/SKILL.md`, `../../common/citation-management/SKILL.md` dosyasına başvurur. Bu yolun çalışması için `skills/` ve `common/` aynı üst dizinde kalmalıdır. Yalnızca beceri klasörünü kopyalamak, dosya içeriğini yapıştırmak veya `common/` klasörünü tekil beceri klasörünün yanına koymak bu yapıyı korumaz.
 
 ### Claude Code
 
-İstediğiniz klasörleri `~/.claude/skills/` (tüm projeler) veya `.claude/skills/` (tek proje) altına kopyalayın:
+`empirical-se-standards` gibi `common/` gerektirmeyen bir becerinin klasörünü `~/.claude/skills/` (tüm projeler) veya `.claude/skills/` (tek proje) altına kopyalayın:
 
 ```bash
 git clone https://github.com/ymurat/academic-agent-skills.git
+mkdir -p ~/.claude/skills
 cp -R academic-agent-skills/skills/empirical-se-standards ~/.claude/skills/
 ```
 
+`common/` kullanan bir beceri için depoyu açın veya projenizden erişilebilir tutun. Beceri klasörünü tek başına kopyalamak yerine Claude Code’a dosyanın yolunu verin.
+
 ### Cursor
 
-Skill klasörlerini Cursor kurulumunuzun belgelediği skills dizinine kopyalayın veya agent’ı belirli bir `SKILL.md` dosyasına yönlendirin.
+Bağımsız beceri klasörlerini Cursor kurulumunuz için belgelenen skills dizinine kopyalayın. `common/` kullanan beceriler için agent’ı depodaki `SKILL.md` dosyasına yönlendirin.
 
 ### Codex ve diğer SKILL.md agent’ları
 
-Klasörleri aracın belgelediği skills dizinine kopyalayın. Skill yükleyicisi yoksa `SKILL.md` içeriğini sistem istemine veya proje talimatına yapıştırın.
+Bağımsız beceri klasörlerini aracınız için belgelenen skills dizinine kopyalayın. `common/` kullanan beceriler için depoyu agent’ın erişebileceği bir yerde tutun ve dosyanın içeriğini tek başına yapıştırmak yerine `SKILL.md` dosyasının yolunu verin.
 
 ### Birbirini çağıran çiftler
 
@@ -45,7 +50,7 @@ Birini kullanıyorsanız çiftin diğerini de kurun: `panel-factory` ile `counci
 ## Hızlı başlangıç
 
 1. Bu depoyu klonlayın.
-2. Bir beceri klasörünü agent’ınızın skills dizinine kopyalayın.
+2. Bağımsız bir beceri için klasörü agent’ınızın skills dizinine kopyalayın. Beceri `common/` kullanıyorsa depo yapısını koruyun ve agent’a dosyanın yolunu verin. Örneğin: `academic-agent-skills/skills/citation-check/SKILL.md dosyasını oku ve kaynakçamı kontrol etmek için kullan.`
 3. Becerinin tanımına uyan bir iş isteyin (örnek istemler her becerinin `README.md` dosyasındadır).
 4. Çıktıya güvenmeden önce o README ve `SKILL.md` içindeki Sınırlar bölümünü okuyun.
 
