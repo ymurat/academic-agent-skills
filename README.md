@@ -21,24 +21,29 @@ Give researchers, supervisors, lecturers and graduate students reusable, checkab
 
 ## Install
 
-Each `skills/<name>/` folder follows the SKILL.md format: YAML frontmatter with `name` and `description`, then instructions. Paths inside a `SKILL.md` are relative to that skill's folder. Some folders also have `resources/`, `references/` or `scripts/`.
+Each `skills/<name>/` folder follows the SKILL.md format: YAML frontmatter with `name` and `description`, then instructions. Resolve relative paths from the directory of the file that refers to them. Some skills have their own `resources/`, `references/` or `scripts/`.
+
+**Skills that use `common/`:** Keep the full checkout and point your agent at the skill's `SKILL.md` inside it. For example, `skills/citation-check/SKILL.md` uses `../../common/citation-management/SKILL.md`. Keep `skills/` and `common/` as sibling directories so that path resolves. Copying just the skill folder, pasting its text, or putting `common/` next to the individual skill folder does not preserve that layout.
 
 ### Claude Code
 
-Copy the folders you want into `~/.claude/skills/` (all projects) or `.claude/skills/` (one project):
+For a skill that does not depend on `common/`, such as `empirical-se-standards`, copy its folder into `~/.claude/skills/` (all projects) or `.claude/skills/` (one project):
 
 ```bash
 git clone https://github.com/ymurat/academic-agent-skills.git
+mkdir -p ~/.claude/skills
 cp -R academic-agent-skills/skills/empirical-se-standards ~/.claude/skills/
 ```
 
+For a skill that uses `common/`, open the checkout or make it accessible from your project and ask Claude Code to read the skill by path instead of copying it by itself.
+
 ### Cursor
 
-Copy skill folders into the skills directory your Cursor setup documents, or point the agent at a specific `SKILL.md`. Project-local copies under a skills path that Cursor already loads also work.
+Copy standalone skill folders into the skills directory documented by your Cursor setup. For skills that use `common/`, point the agent at the `SKILL.md` in the checkout.
 
 ### Codex and other SKILL.md agents
 
-Copy the folders into the skills directory your tool documents, or paste `SKILL.md` into the system prompt or project instructions when the tool has no skill loader.
+Copy standalone skill folders into the skills directory documented by your tool. For skills that use `common/`, keep the checkout accessible to the agent and give it the path to `SKILL.md` rather than pasting the file alone.
 
 ### Pairs that call each other
 
@@ -47,7 +52,7 @@ Install both sides of a pair when you use one of them: `panel-factory` with `cou
 ## Quick start
 
 1. Clone this repository.
-2. Copy one skill folder into your agent's skills directory.
+2. For a standalone skill, copy its folder into your agent's skills directory. For a skill that uses `common/`, leave the checkout intact and point the agent at the original file, for example: `Read academic-agent-skills/skills/citation-check/SKILL.md and use it to check my bibliography.`
 3. Ask a task that matches the skill description (see example prompts in each skill's `README.md`).
 4. Read the Limitations section in that README and in `SKILL.md` before trusting the output.
 
